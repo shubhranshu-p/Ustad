@@ -6,11 +6,11 @@
 
 **Our solution.** Ustad gives the video a new voice in any of 11 languages and answers questions from what the teacher said. If the video has no answer, Ustad says so. Then the learner can ask the teacher, or Sarvam's AI model.
 
-Built for the Sarvam AI Year-End Hackathon 2026, in the track "Learn a New Skill".
+Built as an **MVP** for the Sarvam AI Year-End Hackathon 2026, in the track "Learn a New Skill".
 
 ## What you can do
 
-1. **Watch the demo.** A Hindi cooking video plays, then speaks English, Odia and Gujarati. Four questions follow, including a spoken Odia question with its text on screen. The last question is not in the video, so Sarvam AI gives an estimate, and then the question goes to the tutor. How It Works shows a tutor entering a title and description, uploading the bicycle repair sample and previewing ten seconds. A learner enters the shared key and hears three lines in Hindi. The walkthrough shows a Hindi answer, a spoken price question and a voice follow-up inside Sarvam AI using an illustrative [Decathlon India tube price](https://www.decathlon.in/c/cycle-inner-tubes-25478). Both sign-ins are simulated. Judges sign in once for both roles. It ends with the five Sarvam technologies used. Both guided tours use saved clips and answers, including a sample bicycle lesson key. Only Try it yourself uses live Sarvam credits during playback and Q&A.
+1. **Watch the demo.** A Hindi cooking video plays, then speaks English, Odia and Gujarati. Four questions follow, including a spoken Odia question with its text on screen. The last question is not in the video, so Sarvam AI gives an estimate, and then the question goes to the tutor. How It Works shows a tutor entering a title and description, uploading the bicycle repair sample and previewing ten seconds. A learner enters the shared key and hears three lines in Hindi. The walkthrough shows a Hindi answer, a spoken price question and a voice follow-up inside Sarvam AI using an illustrative inner tube price. Both sign-ins are simulated. Judges sign in once for both roles. It ends with the five Sarvam technologies used. Both guided tours use saved clips and answers, including a sample bicycle lesson key. Only Try it yourself uses live Sarvam credits during playback and Q&A.
 2. **Try it yourself as a tutor.** Sign in with the shared judge account. Upload a short video, or use the sample "How to Fix a Bicycle Tyre Puncture". You get a lesson key after the upload.
 3. **Try it yourself as a learner.** Switch to Learner in the same session. Enter the key, choose a language, listen, and ask by typing or speaking.
 4. **Get an answer that is not in the video.** The learner chooses: ask the tutor, or ask Sarvam AI.
@@ -137,8 +137,13 @@ Judge sessions expire after 30 idle minutes. Sign out after testing. Keep the sh
 - The same video is processed only once. If it is uploaded again, Ustad uses the transcript, the voices and the sample questions from before. The new lesson still gets its own key.
 - For longer clips, Ustad transcribes audio in short segments and restores the original timestamps.
 - A signed-in judge with the lesson key can open that lesson. The tutor can delete it at any time. When the disk gets full, the oldest lessons are deleted.
-- The guided tours use pre-generated cloned voices for the two intro translations, three cooking lines, video answers and the opening bicycle repair instructions. Additional AI answers use Bulbul. Live lessons use Bulbul unless the tutor opts into cloning and confirms permission. For consented uploads, Ustad keeps a short reference with the video and sends it to Sarvam when dubbing. Standard and cloned tracks have separate caches. The bicycle video is credited to [@decathlon_india](https://www.youtube.com/@decathlon_india/shorts).
+- The guided tours use pre-generated cloned voices for the two intro translations, three cooking lines, video answers and the opening bicycle repair instructions. Additional AI answers use Bulbul. Live lessons use Bulbul unless the tutor opts into cloning and confirms permission. For consented uploads, Ustad keeps a short reference with the video and sends it to Sarvam when dubbing. Standard and cloned tracks have separate caches.
 - AI can make mistakes. Check anything about safety with the teacher.
+
+## Video credits
+
+- **Intro & cooking demo video:** Dhanush Amin ([@dhanushamin8420](https://youtube.com/shorts/hPqfbYTReW8?si=VbxqM56ECMNrn_Zc))
+- **Bicycle tyre puncture repair video:** Decathlon India YouTube channel ([@decathlon_india](https://www.youtube.com/@decathlon_india/shorts))
 
 ## Next
 
