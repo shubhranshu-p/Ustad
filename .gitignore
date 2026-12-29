@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 *.key
+http-client.private.env.json
 
 # Made by the build and by the app
 target/

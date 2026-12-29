@@ -2,6 +2,9 @@
 
 **Hear any video in your language, and ask it questions.**
 
+- **Live app:** [ustad-production-bacc4c88.up.railway.app](https://ustad-production-bacc4c88.up.railway.app/)
+- **Demo video:** [Watch on YouTube](https://youtu.be/55Zh3VYbRJ8?si=su9qVSBOYnXBdkXI)
+
 **The problem.** You find a great video that teaches a skill. It is in a language you don't speak, and it can't answer your questions.
 
 **Our solution.** Ustad gives the video a new voice in any of 11 languages and answers questions from what the teacher said. If the video has no answer, Ustad says so. Then the learner can ask the teacher, or Sarvam's AI model.
@@ -10,10 +13,11 @@ Built as an **MVP** for the Sarvam AI Year-End Hackathon 2026, in the track "Lea
 
 ## What you can do
 
-1. **Watch the demo.** A Hindi cooking video plays, then speaks English, Odia and Gujarati. Four questions follow, including a spoken Odia question with its text on screen. The last question is not in the video, so Sarvam AI gives an estimate, and then the question goes to the tutor. How It Works shows a tutor entering a title and description, uploading the bicycle repair sample and previewing ten seconds. A learner enters the shared key and hears three lines in Hindi. The walkthrough shows a Hindi answer, a spoken price question and a voice follow-up inside Sarvam AI using an illustrative inner tube price. Both sign-ins are simulated. Judges sign in once for both roles. It ends with the five Sarvam technologies used. Both guided tours use saved clips and answers, including a sample bicycle lesson key. Only Try it yourself uses live Sarvam credits during playback and Q&A.
-2. **Try it yourself as a tutor.** Sign in with the shared judge account. Upload a short video, or use the sample "How to Fix a Bicycle Tyre Puncture". You get a lesson key after the upload.
-3. **Try it yourself as a learner.** Switch to Learner in the same session. Enter the key, choose a language, listen, and ask by typing or speaking.
-4. **Get an answer that is not in the video.** The learner chooses: ask the tutor, or ask Sarvam AI.
+1. **Watch the demo.** A Hindi cooking video plays, then speaks English, Odia and Gujarati. Four questions follow, including a spoken Odia question with its text on screen. The last question is not in the video, so Sarvam AI gives an estimate, and then the question goes to the tutor.
+2. **See How It Works.** Walks through a tutor entering a title and description, uploading the bicycle repair sample and previewing ten seconds. A learner enters the shared key, hears three lines in Hindi, and tries a Hindi answer, a spoken price question, and a voice follow-up inside Sarvam AI using an illustrative inner tube price. Both sign-ins are simulated (judges sign in once for both roles), and the tour ends with the five Sarvam technologies used. Both guided tours use saved clips and answers, including a sample bicycle lesson key; only Try it yourself uses live Sarvam credits during playback and Q&A.
+3. **Try it yourself as a tutor.** Sign in with the shared judge account. Upload a short video, or use the sample "How to Fix a Bicycle Tyre Puncture". You get a lesson key after the upload.
+4. **Try it yourself as a learner.** Switch to Learner in the same session. Enter the key, choose a language, listen, and ask by typing or speaking.
+5. **Get an answer that is not in the video.** The learner chooses: ask the tutor, or ask Sarvam AI.
    - The tutor answers in their own language, and the learner reads it in theirs. The next learner who asks gets that answer at once.
    - Sarvam AI answers at once. A popup shows what it gets, the transcript of the original video and the question, and then its answer. It answers from what it knows, and gives an estimate when nobody can know the exact number. The popup says that this answer is not from the video.
 
@@ -63,7 +67,7 @@ answer, or a flag        <---   no sentence has it? The learner asks
 
 ### The API
 
-Sign in by posting JSON with username and password to `/api/session`. Keep the session cookie. Send `X-Ustad: 1` on all writes, including login and logout. GET checks the session and DELETE signs out. All lesson APIs and legacy demo APIs require the session. Public tours use static media and local example data. The walkthrough key only works inside that walkthrough.
+Sign in by posting JSON with username and password to `/api/session`. Keep the session cookie. Send `X-Ustad: 1` on all writes, including login and logout. GET checks the session and DELETE signs out. All lesson and showcase APIs require the session. Public tours use static media and local example data. The walkthrough key only works inside that walkthrough.
 
 | Request | What it does |
 | --- | --- |
@@ -119,6 +123,7 @@ With Docker, copy `.env.example` to `.env`, fill it in, and run `docker compose 
 | `DATA_DIR` | `data` | The folder for videos and voices |
 | `DATA_LIMIT_MB` | `350` | When all lessons together get bigger than this, the oldest ones are deleted |
 | `HOST`, `PORT` | `127.0.0.1`, `8080` | Use `HOST=0.0.0.0` on a hosting site |
+| `SERVER_SERVLET_SESSION_COOKIE_SECURE` | `false` | Set to `true` on HTTPS hosts so browsers allow session cookies and microphone access |
 
 ### Tests
 

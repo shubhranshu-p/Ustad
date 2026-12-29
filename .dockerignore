@@ -2,4 +2,15 @@ target/
 data/
 .git/
 .env
+.env.*
+*.key
+http-client.private.env.json
+.dub-cache/
+*.mov
+*.log
 docs/
+tools/
+.idea/
+*.iml
+.vscode/
+.DS_Store

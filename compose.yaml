@@ -17,19 +17,21 @@ services:
       retries: 30
   app:
     build: .
+    restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
     ports:
       - "127.0.0.1:8080:8080"
     environment:
-      JUDGE_USERNAME: ${JUDGE_USERNAME}
-      JUDGE_PASSWORD: ${JUDGE_PASSWORD}
+      JUDGE_USERNAME: ${JUDGE_USERNAME:-}
+      JUDGE_PASSWORD: ${JUDGE_PASSWORD:-}
       SARVAM_API_KEY: ${SARVAM_API_KEY:?Write SARVAM_API_KEY in .env}
       DATABASE_URL: jdbc:mysql://db:3306/ustad?allowPublicKeyRetrieval=true&useSSL=false
       DATABASE_USER: ustad
       DATABASE_PASSWORD: ${DATABASE_PASSWORD}
       DAILY_LIMIT: ${DAILY_LIMIT:-1500}
+      DATA_LIMIT_MB: ${DATA_LIMIT_MB:-350}
     volumes:
       - lessons:/app/data
 volumes:
