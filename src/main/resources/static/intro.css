@@ -1,0 +1,159 @@
+/* The intro: one real moment of the video, heard in three languages, then what Ustad does with questions. */
+#intro {
+  --u: min(1vw, 1.7778vh); /* one hundredth of a 16:9 picture that fits the window */
+  position: fixed; inset: 0; z-index: 10; overflow: hidden; background: var(--paper); color: var(--ink);
+}
+#intro > *, #intro .full { position: absolute; inset: 0; }
+#intro video { width: 100%; height: 100%; object-fit: cover; }
+.shade { background: linear-gradient(to top, rgb(12 13 12 / .88), rgb(12 13 12 / .28) 55%, rgb(12 13 12 / .38)); }
+
+/* ---------- The first and last screen ---------- */
+.card { display: grid; align-content: center; justify-items: start; gap: calc(var(--u) * 2.4); padding: 0 calc(50vw - var(--u) * 40); background: var(--paper); }
+.wordmark { font-weight: 800; font-stretch: 125%; font-size: calc(var(--u) * 17); line-height: .9; letter-spacing: -.045em; margin-left: -.05em; }
+.card p { font-size: calc(var(--u) * 3); line-height: 1.25; }
+.card nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.card button { font-weight: 600; font-size: max(18px, calc(var(--u) * 1.9)); }
+.card .main { display: flex; align-items: center; gap: 14px; padding: .72em 1.6em .62em; border: 0; border-radius: 3em; background: var(--ink); color: #fff; }
+.card .main svg { width: .9em; fill: var(--sun); margin-top: -.15em; }
+.card .main:hover { background: #000; }
+.card .other { padding: 0 0 2px; border: 0; border-bottom: 2px solid currentColor; background: none; }
+
+/* ---------- The same moment in three languages ---------- */
+.speech { display: grid; align-content: end; gap: calc(var(--u) * 1.4); padding: calc(var(--u) * 5); color: #fff; }
+.speech small { display: flex; align-items: center; gap: .6em; font-size: calc(var(--u) * 1.9); font-weight: 600; }
+.speech small::before { content: ''; width: .55em; height: .55em; margin-top: -.15em; border-radius: 50%; background: var(--sun); }
+.speech p { max-width: 22em; font-size: calc(var(--u) * 5); font-weight: 700; line-height: 1.22; }
+.speech span { display: inline-block; margin-right: .26em; }
+.speech.problem { align-content: center; gap: calc(var(--u) * 1.8); }
+.speech.problem p { max-width: 10.4em; font-size: calc(var(--u) * 4); line-height: 1.16; }
+
+.sweep { width: 5px; background: var(--sun); }
+
+/* ---------- Eleven languages ---------- */
+.columns { display: grid; grid-template-columns: repeat(11, 1fr); color: #fff; }
+.columns div { display: grid; align-items: end; justify-items: center; padding-bottom: calc(var(--u) * 4); border-left: 1px solid rgb(255 255 255 / .45); font-size: calc(var(--u) * 1.75); font-weight: 600; background: linear-gradient(to top, rgb(255 184 28 / .5), transparent 45%); }
+.columns div:first-child { border-left: 0; }
+.headline { display: grid; align-content: center; padding: 0 calc(var(--u) * 5) calc(var(--u) * 5); color: #fff; font-weight: 800; font-stretch: 112%; font-size: calc(var(--u) * 8.4); line-height: 1.02; letter-spacing: -.035em; }
+
+/* ---------- Questions ---------- */
+.answers { background: var(--paper); }
+.exchange { display: grid; align-content: center; gap: calc(var(--u) * 1.6); padding: 0 calc(50vw - var(--u) * 40); }
+.exchange q { quotes: none; font-size: calc(var(--u) * 3.6); color: var(--quiet); }
+.exchange strong { font-weight: 800; font-stretch: 112%; font-size: calc(var(--u) * 7.5); line-height: 1; letter-spacing: -.035em; }
+.exchange.none strong { font-size: calc(var(--u) * 7.8); color: var(--sun); }
+.exchange p { font-size: calc(var(--u) * 2.6); }
+.exchange ol { counter-reset: step; display: grid; gap: calc(var(--u) * 1.5); padding-top: calc(var(--u) * 1); font-size: calc(var(--u) * 2.6); }
+.exchange li { counter-increment: step; display: flex; align-items: center; gap: .7em; }
+.exchange li::before { content: counter(step); flex: none; width: 1.7em; padding: .2em 0 .02em; border-radius: 50%; background: var(--sun); color: var(--ink); font-weight: 700; text-align: center; }
+.track { position: relative; height: calc(var(--u) * .7); margin: calc(var(--u) * 1.2) 0 calc(var(--u) * 1); border-radius: 1em; background: var(--line); }
+.track i { position: absolute; inset: 0; width: var(--at); border-radius: inherit; background: var(--sun); transform-origin: 0 50%; }
+.track b { position: absolute; left: var(--at); top: 50%; width: calc(var(--u) * 2); height: calc(var(--u) * 2); margin: calc(var(--u) * -1); border-radius: 50%; background: var(--ink); }
+
+#skip {
+  inset: 22px 24px auto auto; padding: 5px 18px; border: 0; border-radius: 20px; background: rgb(22 24 23 / .72); color: #fff;
+  font-size: 16px; font-weight: 600;
+}
+.card .other:hover { border-color: var(--sun); }
+@media (prefers-reduced-motion: no-preference) {
+  .welcome > * { animation: welcome-in .6s ease-out backwards; }
+  .welcome p { animation-delay: .1s; }
+  .welcome nav { animation-delay: .2s; }
+  @keyframes welcome-in { from { opacity: 0; transform: translateY(12px); } }
+}
+@media (max-width: 760px) {
+  #skip { inset: 42px 12px auto auto; }
+  .speech.problem p { font-size: 5vw; max-width: 13em; }
+  .speech small { font-size: 15px; }
+  .exchange q, .exchange p, .exchange ol { font-size: max(16px, 3.6vw); }
+}
+@media (max-width: 600px) {
+  .card nav { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .card p { font-size: 20px; }
+  .card { gap: 22px; overflow-y: auto; }
+}
+
+#intro .video-credit {
+  inset: auto max(16px, 2vw) max(16px, 3vh) auto;
+  display: flex; gap: 6px; align-items: center; padding: 4px 10px;
+  border-radius: 20px; color: #fff; background: rgb(0 0 0 / .5);
+  font-size: clamp(12px, 1vw, 15px); font-weight: 500;
+}
+.video-credit svg { width: 1.2em; }
+
+/* The first shot and the unanswered question bookend the translated footage. */
+.problem { background: linear-gradient(90deg, #102c29 49%, transparent 50%); }
+.problem small { font-weight: 800; letter-spacing: -.02em; }
+.problem p:last-child, .headline div:last-child { color: #ffcb5b; }
+.speech:not(.problem) { background: linear-gradient(transparent 25%, #081b1bd9); }
+.speech:not(.problem) small { font-size: max(16px, calc(var(--u) * 1.7)); }
+.speech:not(.problem) p { font-size: max(20px, calc(var(--u) * 4.25)); }
+.sweep { width: 6vw; background: linear-gradient(90deg, transparent, #ffcb5b); }
+#intro .sweep { margin-left: -6vw; }
+.exchange:not(.none) { padding: 0 40vw 0 8vw; }
+.exchange:not(.none) strong { line-height: 1.05; }
+.exchange:not(.none) p { font-size: max(16px, calc(var(--u) * 2)); color: var(--quiet); }
+.source-shot {
+  position: absolute; right: 8vw; top: 50%; translate: 0 -50%; width: min(26vw, 43vh);
+  margin: 0; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: var(--ink);
+}
+.source-shot figcaption {
+  position: absolute; bottom: 5%; left: 7%; background: #111d; color: white; font-weight: 600;
+  padding: .2em .7em; border-radius: 2em; font-variant-numeric: tabular-nums;
+}
+.exchange.none { background: #102c29; color: white; }
+.exchange.none q { color: #ff7973; font-weight: 750; }
+@media (orientation: portrait) {
+  .problem { background: linear-gradient(transparent 20%, #102c29 56%); align-content: end; padding-bottom: 18vh; }
+  #intro:has(.problem) > video { object-position: 82% center; }
+  .speech.problem p { max-width: 20em; font-size: 6vw; }
+  .exchange:not(.none) { padding: 50vh 7vw 0; }
+  .source-shot { width: min(50vw, 26vh); top: 31%; right: 50%; translate: 50% -50%; }
+  .exchange:not(.none) strong { font-size: 11vw; }
+  .exchange q { font-size: 6vw; }
+  .columns { grid-template-columns: repeat(3, 1fr); align-content: end; background: #102c29; }
+  .columns div { font-size: 4vw; padding: 2vh 0; background: none; }
+  .headline { align-content: start; padding-top: 22vh; font-size: 10vw; }
+}
+
+/* A responsive version of the square teaser, with its original soundtrack. */
+#intro .teaser {
+  display: grid; align-content: center; justify-items: center; gap: min(5vh, 4vw);
+  padding: 6vw; background: var(--paper); color: var(--ink); text-align: center;
+}
+.teaser h2 { font-size: clamp(32px, min(6.3vw, 11vh), 120px); line-height: 1.08; font-weight: 800; letter-spacing: -.04em; text-wrap: balance; }
+.teaser-wave { width: min(78vw, 1160px); height: 16vh; display: flex; gap: .48vw; align-items: center; }
+.teaser-wave i { flex: 1; height: 100%; border-radius: 100px; background: var(--ink); transform: scaleY(.06); }
+.teaser-wave i:nth-child(n+32):nth-child(-n+41) { background: #df8900; }
+.teaser-detail { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1em; font-size: clamp(19px, min(2.7vw, 5vh), 54px); font-weight: 600; }
+.teaser-detail span { display: flex; gap: .6em; align-items: center; }
+.teaser-detail span + span::before { content: '→'; color: #946312; }
+.teaser[data-scene="4"] { background: #102c29; color: white; }
+.teaser[data-scene="4"] .teaser-wave i { background: var(--sun); }
+.teaser[data-scene="4"] span + span::before { display: none; }
+@media (max-width: 740px) {
+  .teaser-detail { flex-direction: column; gap: .5em; }
+  .teaser-detail span + span::before { display: none; }
+}
+
+/* The original teaser's spoken line, numbered instructions and language strip. */
+.teaser-quote, .teaser-languages { display: none; }
+.teaser[data-scene="0"] .teaser-quote { display: block; font-size: clamp(19px, 2.6vw, 48px); color: #898981; }
+.teaser-quote .spoken { color: var(--ink); font-weight: 650; }
+#intro .steps-view { gap: min(3vh, 4vw); padding-block: 3vh; }
+.steps-view h2 { font-size: clamp(28px, min(5.4vw, 9vh), 96px); }
+.steps-view .teaser-wave { height: 8vh; width: min(66vw, 900px); }
+.steps-view .teaser-detail {
+  display: grid; grid-template-columns: 1fr; width: min(84vw, 900px); gap: 0;
+  counter-reset: instruction; text-align: left;
+}
+.steps-view .teaser-detail span { padding: .38em 0; border-bottom: 1px solid var(--line); counter-increment: instruction; }
+.steps-view .teaser-detail span::before {
+  display: block; content: counter(instruction); width: 1.6em; font-size: .72em; color: var(--quiet); font-weight: 500;
+}
+.steps-view .teaser-languages {
+  display: flex; justify-content: space-between; width: min(84vw, 900px);
+  font-size: clamp(12px, 1.65vw, 26px); color: var(--quiet);
+}
+.teaser-languages span { padding-bottom: .22em; border-bottom: 3px solid transparent; }
+.teaser-languages .current { color: var(--ink); font-weight: 700; border-color: #d53628; }
+.card .other.direct { border-bottom: 4px solid var(--sun); }

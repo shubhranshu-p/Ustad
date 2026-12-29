@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <title>Ustad · Try it yourself</title>
+    <link rel="icon" href="/icon.svg" />
+    <!-- Anek is one type family drawn for every script on this page. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Anek+Devanagari:wdth,wght@75..125,400..800&family=Anek+Bangla:wdth,wght@75..125,400..800&family=Anek+Gujarati:wdth,wght@75..125,400..800&family=Anek+Kannada:wdth,wght@75..125,400..800&family=Anek+Malayalam:wdth,wght@75..125,400..800&family=Anek+Odia:wdth,wght@75..125,400..800&family=Anek+Gurmukhi:wdth,wght@75..125,400..800&family=Anek+Tamil:wdth,wght@75..125,400..800&family=Anek+Telugu:wdth,wght@75..125,400..800&display=swap" />
+    <link rel="stylesheet" href="/demo.css" />
+    <link rel="stylesheet" href="/try.css" />
+    <script type="module" src="/try.js"></script>
+    <script type="module" src="/try-show.js"></script>
+  </head>
+  <body>
+    <form id="login" hidden>
+      <a class="brand" href="/">Ustad</a>
+      <h1>Try it yourself</h1>
+      <p>Sign in with the judge account to use live lessons.</p>
+      <label>Username<input autocomplete="username" name="username" required /></label>
+      <label>Password<input type="password" autocomplete="current-password" name="password" required /></label>
+      <p role="alert"></p>
+      <button class="big">Sign in →</button>
+      <a class="quiet" href="/#demo">Back to the demo</a>
+    </form>
+    <main id="try" hidden data-role="tutor">
+      <header class="top">
+        <a class="brand" href="/">Ustad</a>
+        <h1 id="title">Try it yourself</h1>
+        <nav id="roles" aria-label="Role"><button id="tutor-tab" type="button">Tutor</button><button id="learner-tab" type="button">Learner</button></nav>
+        <nav id="links">
+          <button id="exit-lesson" type="button" class="quiet" hidden>Change lesson</button>
+          <button id="logout" class="quiet" type="button">Sign out</button>
+          <button id="last" class="quiet" type="button" hidden>Open my last lesson</button>
+          <button id="another" class="quiet" type="button" hidden>Use another video</button>
+          <button id="delete" class="quiet" type="button" hidden>Delete this lesson</button>
+          <a class="quiet" href="/#demo">Back to the demo</a>
+        </nav>
+        <!-- While the demo plays by itself, tour.js writes here what is happening. -->
+        <div id="show" hidden>
+          <strong aria-live="polite"></strong>
+          <button class="hold" type="button">Pause</button>
+          <a class="next" href="/try.html">Try it yourself</a>
+        </div>
+      </header>
+
+      <p id="judge-note">Judge access · Use Tutor and Learner with this one sign-in.</p>
+      <section id="scene" hidden inert>
+        <div id="mock-login">
+          <small>Sample account</small>
+          <h2>Sign in to Ustad</h2>
+          <p>Username</p><div class="mock-field"><span></span></div>
+          <p>Password</p><div class="mock-field"><span></span></div>
+          <button class="big">Sign in →</button>
+        </div>
+        <div id="choose-role" hidden>
+          <small>✓ Signed in</small>
+          <h2>Choose your role</h2>
+          <button class="big">Tutor</button><button class="big">Learner</button>
+        </div>
+      </section>
+      <button id="mock-out" class="quiet" hidden>Sign out</button>
+      <!-- Left: the tutor. -->
+      <article class="side" id="original">
+        <header>
+          <h2>Tutor</h2>
+          <p id="language"></p>
+          <button class="inbox" type="button" hidden></button>
+        </header>
+        <div class="screen">
+          <video playsinline preload="auto"></video>
+          <div class="panel" id="upload">
+            <h3>Upload your video</h3>
+            <label class="sample-detail">Lesson title<input id="lesson-title" readonly></label>
+            <label class="sample-detail">About this lesson<textarea id="lesson-about" rows="2" readonly></textarea></label>
+            <p>Choose an MP4, MOV or WebM file. You get the lesson key after the upload.</p>
+
+          <button id="pick" class="big" type="button">Choose a video</button>
+            <input id="file" type="file" accept="video/mp4,video/quicktime,video/webm" hidden />
+            <hr />
+            <p><b>Don’t have a video?</b></p>
+            <button id="sample" type="button">
+              <video src="/demo/bicycle.mp4#t=14" muted playsinline preload="metadata" tabindex="-1"></video>
+              <span>Use our sample: <b>How to Fix a Bicycle Tyre Puncture</b> 29 seconds, in English</span>
+            </button>
+          </div>
+          <form class="panel" id="source" hidden>
+            <h3>Which language is spoken in the video?</h3>
+            <p id="selected-name"></p>
+            <label>Video language
+              <select id="speaks" required>
+                <option value="" disabled selected>Select a language</option>
+                <option value="unknown">Detect automatically</option>
+              </select>
+            </label>
+            <label class="permission"><input type="checkbox" id="clone" /> Dub in the speaker’s voice</label>
+            <label class="permission" id="permission" hidden><input type="checkbox" id="consent" /> <span>I’m the speaker or have permission to clone this voice with Sarvam.</span></label>
+            <button type="submit" class="big">Upload video</button>
+            <button type="button" class="quiet" id="change-file">Choose another video</button>
+          </form>
+          <div class="panel" id="progress" aria-live="polite" hidden></div>
+          <div class="panel" id="inbox" hidden></div>
+        </div>
+        <div class="bar"></div>
+        <p class="video-caption" hidden></p>
+        <div class="under">
+          <button class="toggle" type="button" aria-expanded="false">Show transcript</button>
+          <button id="key" type="button" title="Copy the key" hidden></button>
+        </div>
+      </article>
+
+      <section id="share" hidden>
+        <h2>Your lesson is ready</h2>
+        <p>Share this key with your learner.</p>
+        <button class="big" id="generate" type="button" hidden>Generate lesson key</button>
+        <div id="key-slot"></div>
+        <button id="switch" class="big" type="button">Switch to Learner →</button>
+      </section>
+      <!-- Right: the learner, with the video and the questions. -->
+      <article class="side" id="dubbed">
+        <header>
+          <h2 id="learner">Learner</h2>
+          <select id="voice" aria-label="Language of this video" hidden></select>
+          <p id="kind" hidden>AI voice</p>
+        </header>
+        <div class="screen">
+          <video playsinline preload="auto"></video>
+          <span id="bike-subtitle" hidden></span>
+          <form class="panel" id="enter">
+            <h3>Enter your lesson key</h3>
+            <p>Paste the lesson key shared by your tutor to start learning.</p>
+            <input id="typed" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="K7M4-92QX-T8WD" aria-label="Lesson key" />
+            <button class="big" type="submit">Open the lesson</button>
+            <p>Don’t have a key? <button type="button" class="quiet" id="switch-back">Switch to Tutor</button> to create one.</p>
+            <p id="wrong" role="alert"></p>
+          </form>
+          <div class="panel" id="languages" hidden>
+            <h3>Choose your language</h3>
+            <div></div>
+          </div>
+          <div class="panel" id="making" aria-live="polite" hidden></div>
+        </div>
+        <div class="bar"></div>
+        <p class="video-caption" hidden></p>
+        <div class="under"><button class="toggle" type="button" aria-expanded="false">Show transcript</button></div>
+      </article>
+
+      <!-- An open transcript takes the place of the questions, next to the videos. -->
+      <section id="read" aria-label="Transcript" hidden>
+        <header>
+          <h2>Transcript</h2>
+          <button id="back" class="quiet" type="button">Back to questions</button>
+        </header>
+        <div class="texts">
+          <div class="transcript original" hidden><p id="spoken"></p><ol></ol></div>
+          <div class="transcript dubbed" hidden><select id="reading" aria-label="Language of this transcript"></select><ol></ol></div>
+        </div>
+      </section>
+
+      <section class="ask" aria-label="Questions about the video">
+        <header>
+          <h2 id="heading"></h2>
+          <select id="asking" aria-label="Language for questions and answers"></select>
+        </header>
+        <form id="ask">
+          <div class="field">
+            <input id="question" maxlength="300" autocomplete="off" />
+            <button id="mic" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11v1a7 7 0 0 0 14 0v-1M12 19v3" /></svg>
+            </button>
+          </div>
+          <button type="submit"></button>
+        </form>
+        <!-- The questions are on the left. The answer opens on the right and points to its question. -->
+        <div class="qa">
+          <div id="ideas"></div>
+          <div id="answer" aria-live="polite" hidden><i class="arrow"></i><div class="inside"></div></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

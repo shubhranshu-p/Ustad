@@ -1,0 +1,42 @@
+# Open this file in IntelliJ IDEA Ultimate, or in VS Code with the "REST Client" extension,
+# and click the run button next to a request. Upload a video on /try.html first.
+@site = http://localhost:8080
+@key = PASTE_THE_LESSON_KEY
+@tutorKey = PASTE_THE_TUTOR_KEY
+
+### Sign in first. Set judgeUsername and judgePassword in your private HTTP client environment.
+POST {{site}}/api/session
+Content-Type: application/json
+X-Ustad: 1
+
+{"username":"{{judgeUsername}}","password":"{{judgePassword}}"}
+
+### 1. Open a lesson with its key
+GET {{site}}/api/lessons/{{key}}
+
+### 2. Translate it into Odia
+POST {{site}}/api/lessons/{{key}}/voices/od-IN/words
+X-Ustad: 1
+
+### 3. Make the Odia voice. Run it twice: the second time is much faster
+POST {{site}}/api/lessons/{{key}}/voices/od-IN/sound
+X-Ustad: 1
+
+### 4. Ask a question. "covered" is false when the video has no answer
+POST {{site}}/api/lessons/{{key}}/questions
+X-Ustad: 1
+Content-Type: application/json
+
+{"question": "How long should I wait after applying the patch?", "language": "en-IN"}
+
+### 5. The questions that wait for the tutor. Without the right tutor key this gives 403.
+# The tutor's browser keeps this key. In the browser console: JSON.parse(sessionStorage.tutor)
+GET {{site}}/api/lessons/{{key}}/flagged
+X-Tutor-Key: {{tutorKey}}
+
+### 6. Optional live API request for the cooking lesson (can consume credits)
+POST {{site}}/api/demo/chicken/questions
+X-Ustad: 1
+Content-Type: application/json
+
+{"question": "How much ghee do I need?", "language": "en-IN"}
